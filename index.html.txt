@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Acımasız 35</title>
+
+<!-- iPhone uygulama modu -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Acımasız 35">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Uygulama ikonu -->
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/github/explore/main/topics/dumbbell/dumbbell.png"/>
+
+<style>
+body {margin:0; font-family:-apple-system,system-ui; background:#05060a; color:#e6eef6;}
+.container {padding:16px; max-width:900px; margin:auto;}
+h1 {font-size:20px; margin:0 0 12px;}
+.card {background:#0b0f14; border:1px solid #1b2330; border-radius:14px; padding:16px; margin:12px 0;}
+.btn {background:linear-gradient(90deg,#10b981,#06d6a0); border:0; color:#031014;
+      padding:10px 14px; border-radius:12px; font-weight:700; cursor:pointer;}
+.small {font-size:13px; color:#9aa6b2;}
+.ex {padding:8px; margin:6px 0; border-bottom:1px solid #1b2330;}
+.progress{height:10px;background:#151c27;border-radius:999px;overflow:hidden}
+.progress>div{height:100%;background:linear-gradient(90deg,#10b981,#06b6d4);width:0%}
+footer{position:fixed;left:0;right:0;bottom:0;background:#06090f;border-top:1px solid #1b2330;padding:10px 12px}
+.badge{padding:6px 10px;border-radius:999px;background:#101826;color:#cfe4f1;font-size:12px}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🏋️‍♂️ Acımasız 35</h1>
+  
+  <div class="card">
+    <b>Bugün: <span id="label">Gün 1 · Göğüs + Triceps</span></b>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <b>Beslenme Planı</b>
+    <div class="small" style="margin-top:6px">
+      Sabah: 3 beyaz + 2 tam yumurta, 40 g yulaf<br>
+      Ara: 150 g yoğurt/lor, 10 badem<br>
+      Öğle: 200 g tavuk + 80 g pirinç<br>
+      Ant. Öncesi: Muz + kahve<br>
+      Ant. Sonrası: whey veya 150 g ton<br>
+      Akşam: 200 g somon/hindi, ızgara sebze
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="small">İlerleme</div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="small"><span id="done">0</span>/35 gün</div>
+  </div>
+</div>
+
+<footer>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <div class="badge" id="phase">Hazır</div>
+    <div style="font-weight:800;font-size:22px" id="timer">00:00</div>
+    <button class="btn" id="next">İleri →</button>
+  </div>
+</footer>
+
+<script>
+const cycle = ["Göğüs + Triceps","Sırt + Biceps","Omuz + Core","Bacak + Core","HIIT + Core","Core + Kardiyo","Dinlenme"];
+const list = document.getElementById('list');
+const label = document.getElementById('label');
+const bar = document.getElementById('bar');
+const doneEl = document.getElementById('done');
+const timerEl = document.getElementById('timer');
+const phase = document.getElementById('phase');
+const nextBtn = document.getElementById('next');
+
+let day = 1; let done = new Set(JSON.parse(localStorage.getItem('doneDays')||'[]'));
+render();
+
+function render(){
+  label.textContent=`Gün ${day} · ${cycle[(day-1)%7]}`;
+  list.innerHTML='';
+  ["Push-up 4x12","Dumbbell Bench 4x10","Shoulder Press 4x10","Squat 4x12","Plank 3x60s"]
+    .forEach(x=>{ const d=document.createElement('div'); d.className='ex'; d.textContent='• '+x; list.appendChild(d); });
+  doneEl.textContent=done.size;
+  bar.style.width=(done.size/35*100)+'%';
+}
+
+let remaining=0, interval=null;
+nextBtn.onclick=()=>{
+  phase.textContent='Çalış'; remaining=40; timerEl.textContent='00:40';
+  if(interval) clearInterval(interval);
+  interval=setInterval(()=>{
+    remaining--;
+    timerEl.textContent='00:'+String(remaining).padStart(2,'0');
+    if(remaining<=0){ clearInterval(interval); phase.textContent='Bitti'; }
+  },1000);
+};
+</script>
+</body>
+</html>
